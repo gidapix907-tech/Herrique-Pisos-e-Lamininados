@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITULO}}</title>
+{{CLAUDE_SEARCH}}
+<meta name="description" content="{{DESCRICAO}}">
+<link rel="canonical" href="{{DOMINIO}}">
+<meta name="theme-color" content="#1d1814">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{NOME}}">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="{{DESCRICAO}}">
+<meta property="og:url" content="{{DOMINIO}}">
+<meta property="og:image" content="{{DOMINIO}}og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sala com piso vinílico amadeirado e o nome H M Pisos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITULO}}">
+<meta name="twitter:description" content="{{DESCRICAO}}">
+<meta name="twitter:image" content="{{DOMINIO}}og-image.jpg?v=2">
+{{ICONES}}
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+@font-face{font-family:"Roboto Serif Larga";font-weight:300 700;font-display:swap;src:url({{F_TITULO}}) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url({{F_TEXTO}}) format("woff2")}
+:root{--cafe:#1d1814;--cafe2:#2a231d;--casca:#463a30;--linho:#dccdb8;--papel:#f1e8dc;--mel:#d99a55;--meltxt:#74430f;--tinta:#1d1814;--suave:#54483d;--areia:#cfc0ae;--fio:#1d181433;
+--curva:cubic-bezier(.22,.8,.24,1);--titulo:"Roboto Serif Larga",Georgia,serif;--lado:max(20px,calc((100vw - 1240px)/2))}
+@media(min-width:900px){:root{--lado:max(56px,calc((100vw - 1240px)/2))}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{color-scheme:light;background:var(--cafe);color:var(--tinta);font:400 17.5px/1.7 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img{display:block;max-width:100%}ul,ol{list-style:none}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--mel);color:var(--cafe)}
+:focus-visible{outline:3px solid var(--mel);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--meltxt)}.claro .pede :focus-visible{outline-color:var(--mel)}
+section,.faixa,footer{padding-inline:var(--lado)}
+section{overflow-x:clip;padding-block:clamp(72px,9vw,120px)}
+h1,h2,h3{font-family:var(--titulo);text-wrap:balance}
+h2{font-weight:420;font-size:clamp(30px,1.25rem + 2.2vw,48px);line-height:1.12;letter-spacing:-.022em}
+.apoio{margin-top:18px;max-width:52ch;text-wrap:pretty}
+.pula{position:absolute;left:-999px}.pula:focus{left:16px;top:16px;z-index:99;background:var(--mel);padding:12px 18px}
+
+/* botões: duas metades que se encontram, como duas réguas */
+.bt{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 30px;border:0;border-radius:3px;background:var(--mel);color:var(--cafe);font-weight:680;font-size:17.5px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .2s var(--curva)}
+.bt::before,.bt::after{content:"";position:absolute;z-index:-1;left:0;right:0;height:51%;background:var(--papel);transform:scaleX(0);transition:transform .38s var(--curva)}
+.bt::before{top:0;transform-origin:0 50%}.bt::after{bottom:0;transform-origin:100% 50%}
+.bt:active{transform:scale(.97)}.bt:active::before,.bt:active::after,.bt:focus-visible::before,.bt:focus-visible::after{transform:none}
+@media(hover:hover){.bt:hover::before,.bt:hover::after{transform:none}}
+.bt.esc{background:var(--cafe);color:var(--papel)}.bt.esc::before,.bt.esc::after{background:var(--casca)}
+
+/* cabeçalho */
+.topo{position:sticky;top:0;z-index:40;background:var(--cafe);color:var(--papel);transition:transform .35s var(--curva)}
+.topo.some{transform:translateY(-100%)}
+.topo-in{display:flex;align-items:center;gap:28px;min-height:84px;padding-inline:var(--lado)}
+.marca{margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:13px}
+.marca .sim{height:54px;width:auto;flex:none}.marca .let{display:block;height:25px;width:auto}
+.marca small{display:block;margin-top:6px;white-space:nowrap;font-size:14px;line-height:1.25;color:var(--areia)}
+.topo nav{display:none;gap:clamp(14px,1.7vw,24px)}.topo nav a{position:relative;padding:12px 0;text-decoration:none;font-size:16px;white-space:nowrap}
+.topo nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:var(--mel);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--curva)}
+.topo nav a.aqui::after{transform:none}@media(hover:hover){.topo nav a:hover::after{transform:none}}
+.topo-in>.bt{display:none;min-height:46px;padding:6px 20px;font-size:16px}
+.hamb{width:48px;height:48px;background:none;border:0;cursor:pointer;position:relative;margin-right:-10px}
+.hamb i{position:absolute;left:11px;width:26px;height:2px;background:currentColor;transition:transform .3s var(--curva)}
+.hamb i:first-child{top:19px}.hamb i:last-child{top:28px}
+.hamb[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}.hamb[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.lido{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--mel);transform:scaleX(0);transform-origin:0 50%}
+.painel{position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 84px);overflow:hidden auto;visibility:hidden;transition:visibility 0s .4s}
+.painel a{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding-inline:20px;background:var(--cafe2);border-bottom:3px solid var(--cafe);text-decoration:none;font:420 22px/1.2 var(--titulo);transform:translateX(101%);transition:transform .4s var(--curva)}
+.painel a:nth-child(even){transform:translateX(-101%)}
+.painel a.aqui{color:var(--mel)}.painel a.rede{background:var(--mel);color:var(--cafe)}
+.painel.abre{visibility:visible;transition-delay:0s;background:var(--cafe)}.painel.abre a{transform:none}
+.painel a:nth-child(2){transition-delay:.04s}.painel a:nth-child(3){transition-delay:.08s}.painel a:nth-child(4){transition-delay:.12s}.painel a:nth-child(5){transition-delay:.16s}.painel a:nth-child(6){transition-delay:.2s}.painel a:nth-child(7){transition-delay:.24s}
+@media(min-width:1000px){.topo nav,.topo-in>.bt{display:flex}.hamb,.painel{display:none}}
+
+/* abertura */
+.abre-site{background:var(--cafe);color:var(--papel);padding-block:28px 0;display:grid;gap:36px;padding-right:0;overflow:hidden}
+.abre-txt{padding-right:var(--lado)}
+h1{font-weight:420;font-size:clamp(36px,10.4vw,46px);line-height:1.07;letter-spacing:-.028em}
+.abre-txt p{margin:18px 0 26px;color:var(--areia);max-width:29em;text-wrap:pretty}
+.abre-txt .bt{width:100%}
+.monta{position:relative;margin-left:calc(-1*var(--lado) + 10px);height:80vw;max-height:520px;container-type:size}
+.monta i{position:absolute;overflow:hidden}
+.monta i::before{content:"";position:absolute;inset:0;background-image:url({{I_HERO}});background-size:max(150cqh,108cqw) auto;background-position:calc(var(--x)*-1cqw) calc(var(--y)*-1cqh)}
+.credito{font-size:13px;line-height:1.4;color:var(--areia)}
+.monta .credito{position:absolute;right:12px;bottom:10px;background:var(--cafe);padding:4px 9px}
+@media(min-width:900px){
+.abre-site{grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:0;padding-top:0;min-height:min(680px,calc(100svh - 190px))}
+.abre-txt{padding:48px 32px 56px 0}h1{font-size:clamp(42px,4.35vw,66px)}.abre-txt p{margin:24px 0 32px;font-size:19px}.abre-txt .bt{width:auto}
+.monta{height:clamp(560px,calc(100svh - 190px),680px);max-height:none;margin-left:0}}
+
+/* faixa de fatos */
+.faixa{background:var(--linho);padding-block:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.faixa div{border-left:2px solid var(--mel);padding-left:14px}
+.faixa b{display:block;font:560 17px/1.3 var(--titulo)}.faixa span{font-size:15.5px;line-height:1.4;display:block;margin-top:4px;color:var(--suave)}
+@media(max-width:419px){.faixa b{font-size:15.5px}}
+@media(min-width:900px){.faixa{grid-template-columns:repeat(4,1fr);padding-block:34px}.faixa b{font-size:19px}}
+
+/* linha evolve */
+.evolve{color:var(--papel);background:linear-gradient(var(--cafe) calc(100% - 200px),var(--linho) calc(100% - 200px));padding-bottom:0}
+.evolve-cab{display:grid;gap:22px}.evolve-cab p{color:var(--areia);max-width:58ch;text-wrap:pretty}.evolve-cab p+p{margin-top:14px}.evolve-cab .nota{font-size:15px;line-height:1.55}
+.mostra{margin-top:40px;display:grid;gap:14px}
+.palco{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cafe2)}
+.palco img{width:100%;height:100%;object-fit:cover}
+.palco .t{position:absolute;left:0;right:0;height:16.9%;background-size:100% 600%}
+.palco .credito{position:absolute;left:0;bottom:0;background:var(--cafe);padding:6px 12px;z-index:3}
+.cores{border:0;display:grid;gap:4px;align-content:start}
+.cores legend{font:560 19px/1.3 var(--titulo);margin-bottom:12px}
+.cor{position:relative;display:block;cursor:pointer;height:54px;background-size:cover;background-position:50%;transition:transform .35s var(--curva);touch-action:manipulation}
+.cor:nth-of-type(odd){margin-right:26px}.cor:nth-of-type(even){margin-left:26px}
+.cor input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.cor span{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;min-width:112px;padding:0 16px;background:var(--cafe2);color:var(--papel);font-weight:600;font-size:16.5px;transition:background-color .25s var(--curva),color .25s var(--curva)}
+.cor:has(:checked) span{background:var(--mel);color:var(--cafe)}
+.cor:nth-of-type(odd):has(:checked){transform:translateX(13px)}.cor:nth-of-type(even):has(:checked){transform:translateX(-13px)}
+.cor:has(:focus-visible){outline:3px solid var(--papel);outline-offset:2px}
+.perto{position:relative;min-height:150px;background-size:cover;background-position:50%}
+.perto em{position:absolute;left:0;bottom:0;font-style:normal;font-size:14px;line-height:1.3;background:var(--cafe);color:var(--papel);padding:6px 12px}
+.evolve .leva{grid-column:1/-1;color:var(--tinta);padding-block:14px 0}
+.leva a{display:inline-block;padding-block:9px;font-weight:650;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--meltxt)}
+@media(min-width:900px){.evolve-cab{grid-template-columns:5fr 6fr;gap:64px}.mostra{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);margin-top:56px;gap:20px}.mostra>div:nth-child(2){display:flex;flex-direction:column;gap:20px}.perto{flex:1}}
+@media(max-width:899px){.mostra>div:nth-child(2){display:grid;gap:14px}.cores legend{color:var(--papel)}.evolve{background:linear-gradient(var(--cafe) calc(100% - 160px),var(--linho) calc(100% - 160px))}}
+
+/* serviços: réguas desencontradas */
+.servicos{background:var(--linho)}
+.reguas{margin-top:44px;display:grid;gap:5px}
+.regua{background:var(--papel);padding:24px 22px;display:grid;gap:8px;border-radius:2px}
+.regua h3{font-weight:560;font-size:21px;line-height:1.25}.regua p{line-height:1.6;color:var(--suave);text-wrap:pretty}
+.regua.foco{background:var(--cafe);color:var(--papel)}.regua.foco p{color:var(--areia)}
+@media(min-width:900px){.reguas{grid-template-columns:repeat(12,1fr);margin-right:calc(-1*var(--lado))}.regua{padding:32px 30px 34px;align-content:start;transition:transform .35s var(--curva)}
+.regua:nth-child(1){grid-column:1/8}.regua:nth-child(2){grid-column:8/13}.regua:nth-child(3){grid-column:2/6}.regua:nth-child(4){grid-column:6/10}.regua:nth-child(5){grid-column:10/13}.regua:nth-child(6){grid-column:1/7}.regua:nth-child(7){grid-column:7/13}.regua h3{font-size:23px}}
+@media(min-width:900px) and (hover:hover){.regua:hover{transform:translateY(-4px)}}
+
+/* obras */
+.obras{background:var(--papel)}
+.galeria{margin-top:44px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--lado));padding:0 var(--lado) 14px;scroll-padding-inline:var(--lado);scrollbar-width:thin;scrollbar-color:var(--meltxt) var(--linho)}
+.obra{flex:none;width:78%;scroll-snap-align:start;border:0;padding:0;background:var(--cafe);color:var(--papel);text-align:left;cursor:zoom-in;display:flex;flex-direction:column;touch-action:manipulation}
+.obra .f{display:block;overflow:hidden;aspect-ratio:1}.obra img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--curva)}
+.obra .l{display:block;padding:12px 16px 14px;font-size:16px;line-height:1.4;font-weight:560}
+@media(hover:hover){.obra:hover img{transform:scale(1.04)}}
+@media(min-width:760px){.galeria{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;overflow:visible;margin-inline:0;padding:0}.obra{width:auto}.obra .f{aspect-ratio:auto;height:clamp(230px,27vw,390px)}
+.obra:nth-child(1){grid-column:1/8}.obra:nth-child(2){grid-column:8/13}.obra:nth-child(3){grid-column:1/5}.obra:nth-child(4){grid-column:5/9}.obra:nth-child(5){grid-column:9/13}.obra:nth-child(n+3) .f{height:clamp(190px,21vw,300px)}}
+.ver{border:0;padding:0;margin:auto;width:min(94vw,820px);max-width:none;max-height:none;background:var(--cafe);color:var(--papel)}
+.ver::backdrop{background:#0d0a08e6}.ver img{width:100%;max-height:72dvh;object-fit:contain;background:#14100d}
+.ver p{padding:14px 18px 4px;line-height:1.45}.ver div{display:flex;gap:6px;padding:10px 14px 14px}.ver button{min-width:52px;min-height:48px;padding:0 18px;border:0;border-radius:2px;background:var(--casca);cursor:pointer;font-weight:620}.ver button:last-child{margin-left:auto;background:var(--mel);color:var(--cafe)}
+
+/* automação: duas peças que se encaixam */
+.auto{background:var(--casca);color:var(--papel);overflow:hidden}
+.auto .apoio{color:#e2d5c4}
+.pecas{--l:26px;margin:44px 0 36px;display:grid}
+.peca{padding:34px 26px 44px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.peca h3{font-weight:480;font-size:clamp(26px,1.2rem + 1.4vw,36px);line-height:1.15}.peca p{margin-top:8px;max-width:34ch;line-height:1.55}
+.peca.a{background:linear-gradient(#1d181455,#1d1814e8 68%),url({{I_PECA}}) 50%/cover;padding-bottom:calc(var(--l) + 36px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--l)),65% calc(100% - var(--l)),65% 100%,35% 100%,35% calc(100% - var(--l)),0 calc(100% - var(--l)))}
+.peca.b{background:var(--mel);color:var(--cafe);margin-top:calc(5px - var(--l));padding-top:calc(var(--l) + 36px);clip-path:polygon(0 0,34.4% 0,34.4% var(--l),65.6% var(--l),65.6% 0,100% 0,100% 100%,0 100%)}
+@media(min-width:760px){.pecas{grid-template-columns:1fr 1fr}.peca{min-height:300px;padding:40px}
+.peca.a{padding:40px;margin-right:calc(var(--l)/-2);clip-path:polygon(0 0,calc(100% - var(--l)) 0,calc(100% - var(--l)) 34%,100% 34%,100% 66%,calc(100% - var(--l)) 66%,calc(100% - var(--l)) 100%,0 100%)}
+.peca.b{padding:40px 40px 40px 72px;margin:0 0 0 calc(var(--l)/-2 + 5px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 67.4%,var(--l) 67.4%,var(--l) 32.6%,0 32.6%)}}
+
+/* passos */
+.passos-sec{background:var(--papel)}
+.passos{margin:44px 0 36px;display:grid;gap:5px;position:relative}
+.passo{background:var(--linho);padding:24px 22px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;border-radius:2px;position:relative}
+.passo b{font:420 40px/1 var(--titulo);color:var(--meltxt);grid-row:1/3}
+.passo h3{font-weight:560;font-size:21px;line-height:1.25}.passo p{color:var(--suave);line-height:1.6}
+.passo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mel);transform:scaleY(var(--cheio,1));transform-origin:0 0}
+@media(min-width:900px){.passo{grid-template-columns:84px 1fr 1.25fr;align-items:center;padding:30px 40px;width:82%}.passo b{grid-row:auto;font-size:56px}.passo h3{font-size:24px}.passo:nth-child(2){margin-left:9%}.passo:nth-child(3){margin-left:18%}}
+
+/* agenda */
+.agenda{background:var(--linho)}
+.agenda-g{margin-top:44px;display:grid;gap:5px}
+.cal{background:var(--papel);padding:22px 14px}.cal-t{display:flex;align-items:center;gap:6px}
+.cal-t strong{margin-right:auto;font:560 20px/1.2 var(--titulo);padding-left:6px}.cal-t strong::first-letter{text-transform:uppercase}
+.cal-t button{width:48px;height:48px;border:0;background:var(--linho);border-radius:2px;cursor:pointer;font-size:20px}.cal-t button:disabled{opacity:.35;cursor:default}
+.sem,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.sem{margin:16px 0 6px;font-size:14px;color:var(--suave)}
+.dia{min-height:48px;border:0;border-radius:2px;background:var(--linho);font-weight:600;font-size:16.5px;cursor:pointer;touch-action:manipulation;transition:background-color .2s var(--curva)}
+.dia:disabled{background:none;color:#7b6f63;font-weight:400;cursor:default}.dia.obra{text-decoration:line-through}
+.dia[aria-pressed=true]{background:var(--cafe);color:var(--papel)}
+@media(hover:hover){.dia:not(:disabled):not([aria-pressed=true]):hover{background:var(--mel)}}
+.cal-n{margin:14px 6px 0;font-size:15px;line-height:1.5;color:var(--suave)}
+.pede{background:var(--cafe);color:var(--papel);padding:28px 22px;display:grid;gap:18px;align-content:start}
+.pede h3{font-weight:480;font-size:24px;line-height:1.2}.pede label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+.pede input,.pede select{width:100%;min-height:54px;padding:10px 14px;border:1px solid #8d7d6d;border-radius:2px;background:var(--cafe2);color:var(--papel);font-size:17px}
+.pede option{background:var(--cafe2)}.pede input::placeholder{color:#b3a493}
+.pede output{display:block;border-left:4px solid var(--mel);padding:4px 0 4px 14px;line-height:1.5;min-height:58px}
+.pede output b{display:block}
+.pede small{text-align:center;font-size:15px;line-height:1.5;color:var(--areia)}
+@media(min-width:900px){.agenda-g{grid-template-columns:7fr 5fr}.cal{padding:32px}.dia{min-height:58px}.pede{padding:36px}}
+
+/* atendimento */
+.onde{background:var(--cafe2);color:var(--papel);display:grid;gap:36px}.onde .apoio{color:var(--areia)}
+.horas{display:grid;gap:4px;align-content:start}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;background:var(--cafe);line-height:1.4}
+.horas li:nth-child(odd){margin-right:18px}.horas li:nth-child(even){margin-left:18px}
+.horas b{font-weight:600}.horas .hoje{background:var(--linho);color:var(--tinta)}
+.insta{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:18px;font-weight:650;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--mel)}
+@media(min-width:900px){.onde{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+
+/* dúvidas */
+.duvidas{background:var(--papel);display:grid;gap:36px;interpolate-size:allow-keywords}
+details{border-top:1px solid var(--fio)}details:last-of-type{border-bottom:1px solid var(--fio)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:66px;padding-block:16px;font-weight:620;font-size:18.5px;line-height:1.35;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:26px;height:14px;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;width:17px;height:5px;background:var(--meltxt);transition:transform .3s var(--curva)}
+summary i::before{left:0;top:0}summary i::after{right:0;bottom:0}
+details[open] summary i::before{transform:translate(4.5px,4.5px)}details[open] summary i::after{transform:translate(-4.5px,-4.5px)}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--curva),content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+details p{padding-bottom:22px;max-width:60ch;color:var(--suave)}
+.caixa .bt{margin-top:14px}
+@media(min-width:900px){.duvidas{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;gap:32px 72px;align-items:start}.duvidas>div:nth-child(2){grid-column:2;grid-row:1/3}}
+
+/* fechamento */
+.fim{background:var(--cafe);color:var(--papel);padding-top:0}
+.fim-foto{display:grid;gap:5px;margin-inline:calc(-1*var(--lado))}
+.fim-foto i{display:block;height:clamp(48px,7.4vw,104px);background-image:url({{I_FIM}});background-size:100vw auto}
+.fim-foto i:nth-child(1){margin-left:9%}.fim-foto i:nth-child(2){margin-right:14%}.fim-foto i:nth-child(3){margin-left:4%;margin-right:6%}
+.fim-txt{padding-top:56px;display:grid;gap:26px;justify-items:start}.fim-txt p{color:var(--areia);max-width:46ch}
+.fim-txt h2{font-size:clamp(34px,1.4rem + 3vw,60px)}
+@media(min-width:900px){.fim-txt{grid-template-columns:1fr auto;align-items:end;column-gap:56px}.fim-txt .bt{grid-column:2;grid-row:1/3}}
+
+footer{background:#14100d;color:var(--papel);text-align:center;padding-block:64px 36px}
+.logo-cheia{height:172px;width:auto;margin:0 auto 18px;display:block}footer p{color:var(--areia);max-width:44ch;margin:10px auto 0;line-height:1.55}
+.redes{display:flex;justify-content:center;gap:12px;margin:26px 0 34px}
+.redes a{display:grid;place-items:center;width:52px;height:52px;border-radius:3px;background:var(--cafe2);transition:background-color .25s var(--curva),color .25s var(--curva),transform .2s var(--curva)}
+.redes a:active{transform:scale(.94);background:var(--mel);color:var(--cafe)}@media(hover:hover){.redes a:hover{background:var(--mel);color:var(--cafe)}}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.base{border-top:1px solid #ffffff24;padding-top:22px;font-size:15px;color:var(--areia)}.base a{display:inline-flex;align-items:center;min-height:44px}
+
+/* barra e aviso */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cafe);transform:translateY(110%);visibility:hidden;transition:transform .35s var(--curva),visibility 0s .35s}
+.barra .bt{width:100%}.barra.vem{transform:none;visibility:visible;transition-delay:0s}
+@media(min-width:900px){.barra{display:none}}
+.aviso{position:fixed;left:50%;bottom:92px;z-index:60;background:var(--papel);color:var(--tinta);padding:12px 20px;border-radius:3px;font-size:16px;line-height:1.35;width:max-content;max-width:calc(100vw - 40px);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:transform .3s var(--curva),opacity .3s var(--curva)}
+.aviso.vem{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:899px){
+.abre-txt,.cab,.evolve-cab h2,.auto>div:first-child,.onde>div:first-child,.duvidas>div:first-child,.caixa,.fim-txt{text-align:center}.fim-txt{justify-items:center}.abre-txt p,.cab .apoio,.auto .apoio,.onde .apoio{margin-inline:auto}
+.passos-sec .bt,.auto .bt,.pede .bt,.fim .bt,.caixa .bt{width:100%}}
+
+/* movimento */
+.mov .monta i{animation:clica .95s var(--curva) both;animation-delay:calc(var(--n)*85ms + 80ms)}
+@keyframes clica{0%{opacity:0;transform:translateX(calc(var(--d)*110px))}62%{opacity:1;transform:translateX(calc(var(--d)*9px))}78%{transform:translateX(calc(var(--d)*9px))}100%{transform:none}}
+.mov .abre-txt>*{animation:sobe .7s var(--curva) both}.mov .abre-txt>:nth-child(2){animation-delay:.1s}.mov .abre-txt>:nth-child(3){animation-delay:.2s}
+@keyframes sobe{0%{opacity:0;transform:translateY(18px)}}
+.mov [data-r] h2{clip-path:inset(-12% 100% -18% 0)}.mov [data-r].ja h2{clip-path:inset(-12% -2% -18% 0);transition:clip-path .8s var(--curva)}
+.mov [data-r] .apoio{opacity:0}.mov [data-r].ja .apoio{opacity:1;transition:opacity .6s var(--curva) .25s}
+.mov [data-e]>*{opacity:0;transform:translateX(56px)}.mov [data-e]>:nth-child(even){transform:translateX(-56px)}
+.mov [data-e].ja>*{opacity:1;transform:none;transition:transform .7s var(--curva),opacity .5s var(--curva);transition-delay:calc(var(--i,0)*70ms)}
+.mov .pecas .peca.a{transform:translateX(-46px)}.mov .pecas .peca.b{transform:translateX(46px)}
+.mov .pecas.ja .peca{transform:none;transition:transform .9s var(--curva)}
+.palco .t{animation:t .6s var(--curva) both;animation-delay:calc(var(--n)*55ms)}
+@keyframes t{0%{transform:translateX(calc(var(--d)*101%))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('mov')</script>
+<a class="pula" href="#pisos">Pular para o conteúdo</a>
+<header class="topo" id="inicio">
+<div class="topo-in">
+<a class="marca" href="#inicio" aria-label="H M Pisos, voltar ao início">{{SIMBOLO}}<span>{{LETREIRO}}<small>Laminados e Vinílicos</small></span></a>
+<nav aria-label="Seções do site">{{MENU}}</nav>
+<a class="bt" {{ZAP}}>Orçamento</a>
+<button class="hamb" aria-expanded="false" aria-controls="painel" aria-label="Abrir o menu"><i></i><i></i></button>
+</div>
+<div class="painel" id="painel">{{MENU}}<a class="rede" {{INSTA}}>Instagram @hmpisos</a></div>
+<span class="lido" aria-hidden="true"></span>
+</header>
+
+<main>
+<section class="abre-site">
+<div class="abre-txt">
+<h1>Piso novo sem quebrar o antigo</h1>
+<p>Vinílico click encaixado régua por régua, em Bauru e região. E,&nbsp;para o seu negócio, automação comercial com o mesmo prestador.</p>
+<a class="bt" {{ZAP}}>Quero meu orçamento</a>
+</div>
+<div class="monta" role="img" aria-label="Sala com sofá cinza e piso vinílico Evolve na cor Pampas, amadeirado em tom escuro">{{HERO_REGUAS}}<span class="credito">Evolve, cor Pampas</span></div>
+</section>
+
+<div class="faixa claro">
+<div><b>Pisos e carpetes</b><span>Instalação e preparo da base</span></div>
+<div><b>Automação comercial</b><span>Sistemas de gestão</span></div>
+<div><b>Bauru e região</b><span>Atendimento técnico especializado</span></div>
+<div><b>Segunda a sábado</b><span>Sábado até as 13h</span></div>
+</div>
+
+<section class="evolve" id="pisos">
+<div class="evolve-cab" data-r>
+<h2>Piso Vinílico Click Singular Floor EVOLVE</h2>
+<div class="apoio" style="margin-top:0;max-width:none">
+<p>A Linha Evolve se destaca pelos padrões amadeirados que valorizam e agregam aconchego a qualquer espaço. Oferece a máxima resistência e estabilidade dos pisos SPC, aliando design sofisticado a uma instalação prática e rápida.</p>
+<p>Ideal para obras e reformas, pode ser instalada diretamente sobre pisos cerâmicos, sem necessidade de remoção ou regularização*, garantindo agilidade e um acabamento impecável.</p>
+<p class="nota">*Depende do estado da cerâmica. Conferimos o seu piso antes de fechar o orçamento.</p>
+</div>
+</div>
+<div class="mostra">
+<div class="palco" id="palco"><img src="{{I_IGUACU}}" alt="Sala com lareira, poltronas caramelo e piso Evolve na cor Iguaçu" width="1200" height="900" id="palco-img"><span class="credito" id="palco-cred">Imagem de divulgação da linha</span></div>
+<div>
+<fieldset class="cores"><legend>Toque numa cor para ver o ambiente</legend>{{CORES}}</fieldset>
+<div class="perto" id="perto" role="img" aria-label="Textura da cor Iguaçu vista de perto"><em id="perto-n">Iguaçu, vista de perto</em></div>
+</div>
+<p class="leva claro"><a id="leva-cor" {{ZAP}}>Perguntar sobre a cor&nbsp;<span id="leva-n">Iguaçu</span></a></p>
+</div>
+</section>
+
+<section class="servicos claro" id="servicos">
+<div class="cab" data-r><h2>Do contrapiso à última régua</h2><p class="apoio">A&nbsp;H&nbsp;M prepara a base, instala o piso e faz o acabamento, em casas, escritórios e comércios.</p></div>
+<ul class="reguas" data-e>
+<li class="regua foco"><h3>Piso vinílico</h3><p>Réguas amadeiradas para sala, quarto, escritório ou comércio, com os recortes feitos em volta de portas, cantos e móveis.</p></li>
+<li class="regua"><h3>Piso laminado</h3><p>Instalação em ambientes secos, da primeira régua ao rodapé.</p></li>
+<li class="regua"><h3>Carpete</h3><p>Colocação em escritórios e salas, inclusive em placas de dois tons.</p></li>
+<li class="regua"><h3>Porcelanato líquido</h3><p>Resina aplicada sobre a base já preparada, com superfície lisa e brilhante.</p></li>
+<li class="regua"><h3>Assentamento de piso</h3><p>Peça por peça, com alinhamento e cortes feitos no local.</p></li>
+<li class="regua"><h3>Contrapiso e nivelamento</h3><p>O desnível é corrigido antes de o revestimento entrar.</p></li>
+<li class="regua"><h3>Rodapés e acabamentos</h3><p>Rodapé no tom do piso, cantos cortados e arremate na passagem das portas.</p></li>
+</ul>
+</section>
+
+<section class="obras claro" id="obras">
+<div class="cab" data-r><h2>Pisos que a&nbsp;H&nbsp;M já instalou</h2><p class="apoio">Fotos feitas nas próprias obras. Toque para ver maior.</p></div>
+<div class="galeria" data-e>{{OBRAS}}</div>
+</section>
+
+<section class="auto" id="automacao">
+<div data-r><h2>Vai abrir ou reformar um negócio?</h2><p class="apoio">A&nbsp;H&nbsp;M também trabalha com automação comercial e sistemas de gestão. Você acerta o piso e o sistema do ponto na mesma conversa.</p></div>
+<div class="pecas" data-p>
+<div class="peca a"><h3>O piso do ponto</h3><p>Preparo da base, instalação e rodapé.</p></div>
+<div class="peca b"><h3>O sistema do negócio</h3><p>Automação comercial e sistema de gestão, com atendimento técnico em Bauru e região.</p></div>
+</div>
+<a class="bt" {{ZAP_AUTO}}>Quero falar sobre automação</a>
+</section>
+
+<section class="passos-sec claro" id="como-funciona">
+<div class="cab" data-r><h2>Da foto do chão ao piso instalado</h2></div>
+<ol class="passos" data-e>
+<li class="passo"><b aria-hidden="true">1</b><h3>Mande fotos e medidas</h3><p>Pelo WhatsApp, com o tipo de piso que você procura e o tamanho aproximado do ambiente.</p></li>
+<li class="passo"><b aria-hidden="true">2</b><h3>Receba o orçamento</h3><p>Olhamos o estado do chão, tiramos as dúvidas e o valor fica combinado antes de a obra começar.</p></li>
+<li class="passo"><b aria-hidden="true">3</b><h3>Marque a instalação</h3><p>Você escolhe um dia, a&nbsp;H&nbsp;M confirma e a instalação acontece na data marcada.</p></li>
+</ol>
+<a class="bt esc" {{ZAP}}>Quero meu orçamento</a>
+</section>
+
+<section class="agenda claro" id="agenda">
+<div class="cab" data-r><h2>Qual dia fica bom para a obra?</h2><p class="apoio">Escolha a data que prefere e envie o pedido. A&nbsp;H&nbsp;M confirma pelo WhatsApp se a data está livre.</p></div>
+<div class="agenda-g">
+<div class="cal">
+<div class="cal-t"><strong id="cal-mes" aria-live="polite"></strong><button type="button" id="cal-ant" aria-label="Mês anterior">&larr;</button><button type="button" id="cal-prox" aria-label="Próximo mês">&rarr;</button></div>
+<div class="sem" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+<div class="dias" id="cal-dias"></div>
+<p class="cal-n" id="cal-n">Domingos e feriados nacionais ficam fora do calendário.</p>
+</div>
+<form class="pede" id="pede">
+<h3>Seu pedido de data</h3>
+<output id="res-data"><b>Nenhum dia escolhido</b>Toque num dia do calendário.</output>
+<div><label for="res-servico">Serviço</label><select id="res-servico"><option>Piso vinílico</option><option>Piso laminado</option><option>Carpete</option><option>Porcelanato líquido</option><option>Assentamento de piso</option><option>Contrapiso e nivelamento</option><option>Rodapés e acabamentos</option><option>Automação comercial</option><option>Ainda não sei</option></select></div>
+<div><label for="res-medida">Tamanho aproximado (opcional)</label><input id="res-medida" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: 35 m², sala e dois quartos"></div>
+<a class="bt" id="res-zap" {{ZAP}}>Pedir esta data</a>
+<small>O dia só fica reservado depois da confirmação.</small>
+</form>
+</div>
+</section>
+
+<section class="onde" id="atendimento">
+<div data-r><h2>Atendimento em Bauru e região</h2><p class="apoio">{{ENDERECO_TXT}}</p><a class="insta" {{INSTA}}>{{IC_INSTA}}Ver a&nbsp;H&nbsp;M no Instagram</a></div>
+<ul class="horas" data-h>
+<li data-d="12345"><b>Segunda a sexta</b><span>9h às 18h</span></li>
+<li data-d="6"><b>Sábado</b><span>9h às 13h</span></li>
+<li data-d="0"><b>Domingo</b><span>Fechado</span></li>
+</ul>
+</section>
+
+<section class="duvidas claro" id="duvidas">
+<div data-r><h2>Dúvidas sobre piso, prazo e sistema</h2></div>
+<div>
+<details><summary>Dá mesmo para instalar sobre a cerâmica?<i aria-hidden="true"></i></summary><p>A linha Evolve pode ir direto sobre piso cerâmico, sem retirar o antigo. Antes do orçamento, conferimos se a sua cerâmica está firme e em condição de receber as réguas.</p></details>
+<details><summary>E se o chão estiver irregular?<i aria-hidden="true"></i></summary><p>O nivelamento ou o contrapiso entra antes do piso novo. Fazemos essa etapa também, e ela já aparece no orçamento.</p></details>
+<details><summary>O que significa click e SPC?<i aria-hidden="true"></i></summary><p>Click é o encaixe: a borda de uma régua prende na outra. SPC é o tipo de vinílico com o miolo rígido, o que ajuda o piso a ficar estável.</p></details>
+<details><summary>O que mando para pedir o orçamento?<i aria-hidden="true"></i></summary><p>Uma foto do chão de hoje, a medida aproximada de cada ambiente e o piso que você tem em mente. Se ainda não escolheu, conte como o espaço é usado.</p></details>
+<details><summary>Quanto tempo leva a instalação?<i aria-hidden="true"></i></summary><p>Depende do tamanho do ambiente, do tipo de piso e do preparo da base. O prazo é informado junto com o orçamento.</p></details>
+<details><summary>Atendem automação sem troca de piso?<i aria-hidden="true"></i></summary><p>Sim. São dois serviços separados, e você pode contratar só a automação comercial ou o sistema de gestão.</p></details>
+<details><summary>E se o meu caso não estiver na lista?<i aria-hidden="true"></i></summary><p>Descreva o que precisa. Se não for um serviço nosso, avisamos logo na primeira resposta.</p></details>
+</div>
+<div class="caixa"><h3 style="font-weight:560;font-size:21px;line-height:1.3">Ficou alguma pergunta?</h3><a class="bt esc" {{ZAP_DUVIDA}}>Quero tirar uma dúvida</a></div>
+</section>
+
+<section class="fim">
+<div class="fim-foto" data-e aria-hidden="true"><i style="background-position:-9vw -34vw"></i><i style="background-position:0 -42vw"></i><i style="background-position:-4vw -50vw"></i></div>
+<div class="fim-txt" data-r><h2>Mande uma foto do seu chão</h2><p class="apoio">Com ela e a medida aproximada, já dá para dizer qual piso combina com o espaço e preparar o orçamento.</p><a class="bt" {{ZAP}}>Quero meu orçamento</a></div>
+</section>
+</main>
+
+<footer>
+{{LOGO_CHEIA}}
+<p>Instalações Técnicas de Pisos e Automação Comercial</p>
+<p>{{ENDERECO_RODAPE}}<br>WhatsApp {{ZAP_VISIVEL}}</p>
+<div class="redes"><a {{ZAP}} aria-label="WhatsApp da H M Pisos">{{IC_ZAP}}</a><a {{INSTA}} aria-label="Instagram da H M Pisos">{{IC_INSTA}}</a></div>
+<div class="base">© <span id="ano">2026</span> {{NOME}}. Todos os direitos reservados.<br><a href="#inicio">Voltar ao topo</a></div>
+</footer>
+<div class="barra" id="barra"><a class="bt" {{ZAP}}>Quero meu orçamento</a></div>
+<dialog class="ver" id="ver" aria-label="Foto ampliada"><img id="ver-img" src="data:," alt=""><p id="ver-l"></p><div><button type="button" id="ver-ant" aria-label="Foto anterior">&larr;</button><button type="button" id="ver-prox" aria-label="Próxima foto">&rarr;</button><button type="button" id="ver-x">Fechar</button></div></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+{
+// ===== AGENDA: edite só aqui quando fechar uma obra (formato 'AAAA-MM-DD') =====
+const DIAS_COM_OBRA = [];
+const FERIADOS = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; // nacionais, 'MM-DD'
+const DIAS_FECHADOS = [0]; // 0 = domingo
+const MESES_A_FRENTE = 6;
+// ================================================================================
+const ZAP='{{ZAP_NUM}}', $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
+const link=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+$('ano').textContent=new Date().getFullYear();
+
+// cores da linha Evolve
+const CORES={{CORES_JS}};
+const palco=$('palco'), img=$('palco-img'), perto=$('perto'), calmo=!document.documentElement.classList.contains('mov');
+let cor='iguacu', vez=0;
+const pinta=k=>{const c=CORES[k];perto.style.backgroundImage=`url(${c.perto})`;perto.setAttribute('aria-label',`Textura da cor ${c.nome} vista de perto`);
+  $('perto-n').textContent=`${c.nome}, vista de perto`;$('leva-n').textContent=c.nome;$('palco-cred').textContent=c.cred;
+  $('leva-cor').href=link(`Olá, H M Pisos! Vim pelo site e quero saber mais sobre o piso Evolve na cor ${c.nome}.`)};
+const troca=k=>{if(k===cor)return;cor=k;const c=CORES[k],v=++vez;pinta(k);
+  const fim=()=>{if(v!==vez)return;img.src=c.foto;img.alt=c.alt;(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(v===vez)palco.querySelectorAll('.t').forEach(e=>e.remove())})};
+  if(calmo)return fim();
+  for(let n=0;n<6;n++){const t=document.createElement('i');t.className='t';t.style.cssText=`top:${n*16.667}%;background-position:0 ${n*20}%;--n:${n};--d:${n%2?1:-1}`;t.style.backgroundImage=`url(${c.foto})`;palco.append(t)}
+  setTimeout(fim,950)};
+$$('.cor input').forEach(e=>e.addEventListener('change',()=>troca(e.value)));pinta(cor);
+
+// agenda
+const hoje=new Date();hoje.setHours(0,0,0,0);const p2=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+let mes=new Date(hoje.getFullYear(),hoje.getMonth(),1), data=null;
+const limite=new Date(hoje.getFullYear(),hoje.getMonth()+MESES_A_FRENTE,1);
+const livre=d=>d>hoje&&!DIAS_FECHADOS.includes(d.getDay())&&!FERIADOS.includes(iso(d).slice(5))&&!DIAS_COM_OBRA.includes(iso(d));
+const temLivre=m=>{for(let d=new Date(m);d.getMonth()===m.getMonth();d.setDate(d.getDate()+1))if(livre(d))return true;return false};
+const porExtenso=s=>{const[a,m,d]=s.split('-');return new Date(a,m-1,d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const mensagem=()=>{const m=$('res-medida').value.trim();
+  $('res-zap').href=link(`Olá, H M Pisos! Vim pelo site e gostaria de pedir uma data.\nDia: ${data?porExtenso(data):'a combinar'}\nServiço: ${$('res-servico').value}${m?`\nTamanho: ${m}`:''}`)};
+const mostraData=()=>{const o=$('res-data');o.textContent='';const b=document.createElement('b');
+  if(data){b.textContent=porExtenso(data).replace(/^./,c=>c.toUpperCase());const[a,m,d]=data.split('-');o.append(b,new Date(a,m-1,d).getDay()===6?'Aos sábados, o atendimento vai das 9h às 13h.':'Falta a confirmação pelo WhatsApp.')}
+  else{b.textContent='Nenhum dia escolhido';o.append(b,'Toque num dia do calendário.')}mensagem()};
+const desenha=()=>{const a=mes.getFullYear(),m=mes.getMonth(),q=$('cal-dias');q.textContent='';
+  $('cal-mes').textContent=mes.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('cal-ant').disabled=mes<=new Date(hoje.getFullYear(),hoje.getMonth(),1);$('cal-prox').disabled=mes>=limite;
+  for(let i=0;i<mes.getDay();i++)q.append(document.createElement('span'));
+  for(let d=1,n=new Date(a,m+1,0).getDate();d<=n;d++){const dt=new Date(a,m,d),s=iso(dt),b=document.createElement('button');b.type='button';b.className='dia';b.textContent=d;b.disabled=!livre(dt);
+    const obra=DIAS_COM_OBRA.includes(s);if(obra)b.classList.add('obra');b.setAttribute('aria-label',porExtenso(s)+(obra?', já com obra':b.disabled?', indisponível':''));
+    if(!b.disabled){b.setAttribute('aria-pressed',s===data);b.onclick=()=>{data=s;q.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);mostraData()}}
+    q.append(b)}};
+if(!temLivre(mes))mes=new Date(mes.getFullYear(),mes.getMonth()+1,1);
+if(DIAS_COM_OBRA.length)$('cal-n').textContent+=' Dias riscados já têm obra marcada.';
+const anda=n=>{mes=new Date(mes.getFullYear(),mes.getMonth()+n,1);desenha()};
+$('cal-ant').onclick=()=>anda(-1);$('cal-prox').onclick=()=>anda(1);
+$('res-servico').onchange=mensagem;$('res-medida').oninput=mensagem;$('pede').onsubmit=e=>{e.preventDefault();$('res-zap').click()};
+desenha();mensagem();
+/*ARTEFATO*/{const h=window.claude&&window.claude.hot;if(h&&h.ready){h.snapshot(()=>({data,s:$('res-servico').selectedIndex,m:$('res-medida').value,cor}));h.ready(e=>{if(!e)return;if(e.data){data=e.data;const[a,m]=data.split('-');mes=new Date(a,m-1,1);desenha();mostraData()}if(e.s>=0)$('res-servico').selectedIndex=e.s;$('res-medida').value=e.m||'';mensagem();const r=document.querySelector(`.cor input[value="${e.cor}"]`);if(r&&e.cor!==cor){r.checked=true;troca(e.cor)}})}}/*FIM*/
+
+// fotos ampliadas
+{const v=$('ver'),ob=$$('.obra');let n=0,x0=null;const mostra=k=>{n=(k+ob.length)%ob.length;const m=ob[n].querySelector('img');$('ver-img').src=m.src;$('ver-img').alt=m.alt;$('ver-l').textContent=ob[n].querySelector('.l').textContent};
+ob.forEach((b,k)=>b.onclick=()=>{mostra(k);v.showModal()});$('ver-ant').onclick=()=>mostra(n-1);$('ver-prox').onclick=()=>mostra(n+1);$('ver-x').onclick=()=>v.close();
+v.onclick=e=>{if(e.target===v)v.close()};v.onkeydown=e=>{if(e.key==='ArrowLeft')mostra(n-1);if(e.key==='ArrowRight')mostra(n+1)};
+v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});v.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)mostra(n+(d<0?1:-1))})}
+
+// dia de hoje na tabela de horários
+{const d=new Date().getDay();$$('.horas li').forEach(l=>{if(l.dataset.d.includes(d)){l.classList.add('hoje');l.querySelector('b').textContent+=' (hoje)'}})}
+
+// menu
+const topo=document.querySelector('.topo'), hamb=document.querySelector('.hamb'), painel=$('painel'), barra=$('barra');
+const menu=a=>{painel.classList.toggle('abre',a);hamb.setAttribute('aria-expanded',a);hamb.setAttribute('aria-label',a?'Fechar o menu':'Abrir o menu');document.documentElement.style.overflow=a?'hidden':'';rola()};
+hamb.onclick=()=>menu(!painel.classList.contains('abre'));painel.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&painel.classList.contains('abre')){menu(false);hamb.focus()}});
+matchMedia('(min-width:1000px)').addEventListener('change',()=>menu(false));
+
+// rolagem: cabeçalho, leitura, seção atual, passos e barra do celular
+const secoes=$$('nav a').map(a=>document.querySelector(a.getAttribute('href'))), lido=document.querySelector('.lido'), hero=document.querySelector('.abre-site'), fim=document.querySelector('.fim'), passos=$$('.passo'), ag=$('agenda');
+let antes=0,pede=false;
+const rola=()=>{pede=false;const y=scrollY,H=innerHeight,ab=painel.classList.contains('abre');
+  topo.classList.toggle('some',!ab&&y>antes&&y>300&&!topo.contains(document.activeElement));if(Math.abs(y-antes)>4)antes=y;
+  lido.style.transform=`scaleX(${Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-H))})`;
+  let at='';secoes.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<H*.45&&r.bottom>H*.3)at='#'+s.id});
+  $$('nav a,.painel a').forEach(a=>a.classList.toggle('aqui',a.getAttribute('href')===at));
+  if(!calmo)passos.forEach(p=>{const r=p.getBoundingClientRect();p.style.setProperty('--cheio',Math.max(0,Math.min(1,(H*.72-r.top)/r.height)))});
+  const g=ag.getBoundingClientRect();
+  barra.classList.toggle('vem',!ab&&hero.getBoundingClientRect().bottom<80&&fim.getBoundingClientRect().top>H*.75&&!(g.top<H*.6&&g.bottom>H*.5))};
+addEventListener('scroll',()=>{if(!pede){pede=true;requestAnimationFrame(rola)}},{passive:true});addEventListener('resize',rola);rola();
+
+// entradas
+if(!calmo){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ja');io.unobserve(e.target);
+    if(e.target.matches('[data-e]'))setTimeout(()=>{e.target.removeAttribute('data-e')},1500)}}),{rootMargin:'0px 0px -12% 0px'});
+  $$('[data-e]').forEach(l=>[...l.children].forEach((c,i)=>c.style.setProperty('--i',i)));$$('[data-r],[data-e],[data-p]').forEach(e=>io.observe(e))}
+
+// aviso ao sair do site
+let tempo;document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a)return;const v=$('aviso');v.textContent=a.href.includes('wa.me')?'Abrindo o WhatsApp da H M Pisos…':'Abrindo o Instagram da H M Pisos…';v.classList.add('vem');clearTimeout(tempo);tempo=setTimeout(()=>v.classList.remove('vem'),2600)});
+}
+</script>
+</body>
+</html>

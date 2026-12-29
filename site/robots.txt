@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dominio-a-definir.com.br/sitemap.xml
