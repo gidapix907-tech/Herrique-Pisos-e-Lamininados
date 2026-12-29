@@ -14,14 +14,14 @@
 <meta property="og:title" content="{{TITULO}}">
 <meta property="og:description" content="{{DESCRICAO}}">
 <meta property="og:url" content="{{DOMINIO}}">
-<meta property="og:image" content="{{DOMINIO}}og-image.jpg?v=2">
+<meta property="og:image" content="{{DOMINIO}}og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sala com piso vinílico amadeirado e o nome H M Pisos">
+<meta property="og:image:alt" content="Logo da H M Pisos sobre réguas de piso amadeirado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{TITULO}}">
 <meta name="twitter:description" content="{{DESCRICAO}}">
-<meta name="twitter:image" content="{{DOMINIO}}og-image.jpg?v=2">
+<meta name="twitter:image" content="{{DOMINIO}}og-image.jpg?v=3">
 {{ICONES}}
 <script type="application/ld+json">{{JSONLD}}</script>
 <style>
@@ -430,6 +430,7 @@ const troca=k=>{if(k===cor)return;cor=k;const c=CORES[k],v=++vez;pinta(k);
   for(let n=0;n<6;n++){const t=document.createElement('i');t.className='t';t.style.cssText=`top:${n*16.667}%;background-position:0 ${n*20}%;--n:${n};--d:${n%2?1:-1}`;t.style.backgroundImage=`url(${c.foto})`;palco.append(t)}
   setTimeout(fim,950)};
 $$('.cor input').forEach(e=>e.addEventListener('change',()=>troca(e.value)));pinta(cor);
+addEventListener('load',()=>Object.values(CORES).forEach(c=>{new Image().src=c.foto;new Image().src=c.perto}));
 
 // agenda
 const hoje=new Date();hoje.setHours(0,0,0,0);const p2=n=>String(n).padStart(2,'0');

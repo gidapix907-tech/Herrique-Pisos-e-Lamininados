@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera site/index.html (hospedagem) e artefato.html (prévia). Uso: python3 fonte/build.py"""
-import base64, io, json, re
+import base64, hashlib, io, json, re
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image, ImageOps
@@ -14,7 +14,7 @@ INSTAGRAM = "https://www.instagram.com/hmpisos/"
 CIDADE, UF = "Bauru", "SP"
 RUA = ""      # opcional, só se o cliente quiser mostrar um endereço. Ex.: "Rua Exemplo, 123, Centro"
 CEP = ""      # opcional. Ex.: "17000-000"
-DOMINIO = "https://www.dominio-a-definir.com.br/"  # PENDENTE: trocar pelo endereço final, com barra no fim
+DOMINIO = "https://hmpisos.vercel.app/"  # com barra no fim; troque aqui se o cliente comprar um domínio próprio
 GA4_ID = GTM_ID = META_PIXEL_ID = GADS_ID = ""     # só instalar com banner de consentimento (LGPD)
 # =================================================================
 
@@ -70,7 +70,7 @@ OBRAS = [("obra-quarto", "Quarto com piso amadeirado e rodapé no mesmo tom", "Q
          ("obra-rodape", "Rodapé cortado em ângulo nos cantos", "Canto de parede com rodapé de madeira e piso amadeirado escuro", (.5, .8)),
          ("obra-porta", "Arremate na passagem da porta", "Piso amadeirado encontrando a soleira de granito preto numa porta", (.5, .5)),
          ("obra-parede", "Sala ampla com rodapé branco", "Sala com piso amadeirado claro, rodapé branco e parede de cimento queimado", (.5, .85))]
-obras_html = "".join(f'<button type="button" class="obra"><span class="f"><img src="{foto(k, 1000, None, 70)}" alt="{alt}" width="1000" height="1000" style="object-position:{c[0]*100:.0f}% {c[1]*100:.0f}%"></span><span class="l">{leg}</span></button>' for k, leg, alt, c in OBRAS)
+obras_html = "".join(f'<button type="button" class="obra"><span class="f"><img src="{foto(k, 1000, None, 70)}" alt="{alt}" width="1000" height="1000" loading="lazy" style="object-position:{c[0]*100:.0f}% {c[1]*100:.0f}%"></span><span class="l">{leg}</span></button>' for k, leg, alt, c in OBRAS)
 
 def zap(msg): return f'href="https://wa.me/{WHATSAPP}?text={quote(msg)}" target="_blank" rel="noopener"'
 MENU = [("pisos", "Pisos"), ("servicos", "Serviços"), ("obras", "Obras"), ("automacao", "Automação"), ("agenda", "Agenda"), ("duvidas", "Dúvidas")]
@@ -104,9 +104,19 @@ def monta(extra, tira):
     for k, v in {**V, **extra}.items(): h = h.replace("{{" + k + "}}", v)
     faltou = re.findall(r"\{\{[A-Z_]+\}\}", h); assert not faltou, faltou
     return h
+def separa(h):
+    """Tira fotos e fontes de dentro do HTML do site: a página fica leve e o WhatsApp consegue ler a prévia."""
+    pasta = SITE / "assets"; pasta.mkdir(exist_ok=True); usados = set()
+    def troca(m):
+        d = base64.b64decode(m[2]); nome = hashlib.sha1(d).hexdigest()[:12] + (".woff2" if "woff2" in m[1] else ".webp")
+        (pasta / nome).write_bytes(d); usados.add(nome); return "assets/" + nome
+    h = re.sub(r"data:(font/woff2|image/webp);base64,([A-Za-z0-9+/=]+)", troca, h)
+    for f in pasta.iterdir():
+        if f.name not in usados: f.unlink()
+    return h
 BUSCA = '<meta name="claude:search" content="Site de uma página da H M Pisos, prestadora de serviço de instalação de pisos e carpetes em Bauru que também faz automação comercial. A pessoa vê cores de piso vinílico, fotos de obras, escolhe um dia no calendário e pede orçamento pelo WhatsApp. Visual escuro em tons de madeira, com fotos montadas em réguas.">'
 (RAIZ / "artefato.html").write_text(monta(dict(CLAUDE_SEARCH=BUSCA, ICONES=f'<link rel="icon" href="{icone}">'), False), "utf-8")
-(SITE / "index.html").write_text(monta(dict(CLAUDE_SEARCH="", ICONES='<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">'), True), "utf-8")
+(SITE / "index.html").write_text(separa(monta(dict(CLAUDE_SEARCH="", ICONES='<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">'), True)), "utf-8")
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}sitemap.xml\n")
 (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMINIO}</loc></url></urlset>\n')
 print("ok", (SITE / "index.html").stat().st_size // 1024, "KB")

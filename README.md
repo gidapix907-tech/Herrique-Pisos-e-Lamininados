@@ -11,7 +11,5 @@
 ## Agenda
 No fim de `fonte/template.html`, procure `DIAS_COM_OBRA` e coloque as datas ocupadas, por exemplo `['2027-01-12', '2027-01-13']`. Depois rode o `build.py` e publique de novo.
 
-## Antes de publicar
-1. Troque `DOMINIO` pelo endereço final. Sem isso, a prévia no WhatsApp e o Google não funcionam direito.
-2. `RUA` e `CEP` são opcionais: preencha só se o cliente quiser mostrar um endereço.
-3. Na Vercel, o `vercel.json` já aponta para a pasta `site`.
+## Endereço do site
+Está em `DOMINIO`, no topo de `fonte/build.py` (hoje `https://hmpisos.vercel.app/`). Se mudar, troque lá, rode o `build.py` e envie para o GitHub. Quando mudar a imagem de compartilhamento, aumente o `?v=` em `og-image.jpg`, porque o WhatsApp guarda a antiga.
